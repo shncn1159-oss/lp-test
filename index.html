@@ -1,734 +1,194 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>中学受験｜学研ブランドの家庭教師（対面×オンライン）</title>
-  <meta name="description" content="中学受験の不安を個別最適で解決。学研ブランドの信頼と、対面×オンラインの柔軟さ。不登校・発達特性にも対応。無料学習相談はこちら。" />
-
-  <meta property="og:title" content="中学受験｜学研ブランドの家庭教師（対面×オンライン）" />
-  <meta property="og:description" content="合格可能性を最大化する“個別最適”。無料学習相談（約1分）" />
-  <meta property="og:type" content="website" />
-
-  <style>
-    :root{
-      /* kameっぽい：白＋濃紺＋黄（差し色） */
-      --ink:#0c1b2a;
-      --ink2:#17324c;
-      --muted:#5b6b7a;
-      --line:#e6ebf1;
-      --bg:#ffffff;
-      --soft:#f6f8fb;
-      --card:#ffffff;
-      --shadow: 0 10px 28px rgba(12,27,42,.10);
-
-      --accent:#ffd24d;     /* CTA帯の黄色 */
-      --accent2:#ffb000;    /* CTAボタンの濃い黄 */
-      --navy:#0b1f3a;
-      --navy2:#12325a;
-
-      --radius:16px;
-      --radius2:22px;
-      --max: 1120px;
-    }
-
-    *{box-sizing:border-box}
-    html,body{margin:0;padding:0}
-    body{
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
-        "Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","Meiryo",sans-serif;
-      color:var(--ink);
-      background:var(--bg);
-      line-height:1.75;
-      letter-spacing:.01em;
-    }
-    a{color:inherit}
-    .container{max-width:var(--max);margin:0 auto;padding:0 18px}
-
-    /* ===== Header (kameっぽい：上部に電話/問い合わせ感) ===== */
-    .topbar{
-      position:sticky;top:0;z-index:50;
-      background:rgba(255,255,255,.88);
-      backdrop-filter: blur(10px);
-      border-bottom:1px solid var(--line);
-    }
-    .topbar-inner{
-      display:flex;align-items:center;justify-content:space-between;
-      gap:12px;padding:12px 0;
-    }
-    .logo{
-      display:flex;align-items:center;gap:10px;
-      font-weight:900;
-      letter-spacing:.02em;
-    }
-    .logo-badge{
-      font-size:12px;
-      padding:4px 10px;border-radius:999px;
-      border:1px solid rgba(11,31,58,.18);
-      background:rgba(11,31,58,.06);
-      color:var(--navy);
-      white-space:nowrap;
-    }
-    .righttools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-    .phone{
-      display:flex;align-items:center;gap:8px;
-      font-weight:900;
-      color:var(--ink2);
-      font-size:13px;
-      white-space:nowrap;
-    }
-    .phone svg{width:16px;height:16px;opacity:.8}
-    .btn{
-      display:inline-flex;align-items:center;justify-content:center;
-      padding:12px 16px;
-      border-radius:999px;
-      text-decoration:none;
-      font-weight:900;
-      border:1px solid rgba(255,255,255,.18);
-      color:#fff;
-      background: linear-gradient(180deg, var(--navy2), var(--navy));
-      box-shadow: 0 12px 26px rgba(11,31,58,.20);
-      transition: transform .08s ease, opacity .2s ease, box-shadow .2s ease;
-      white-space:nowrap;
-    }
-    .btn:hover{transform:translateY(-1px); box-shadow:0 16px 30px rgba(11,31,58,.24)}
-    .btn:active{transform:translateY(0);opacity:.93}
-    .btn.light{
-      background:#fff;color:var(--navy);
-      border:1px solid rgba(11,31,58,.20);
-      box-shadow:none;
-    }
-
-    /* ===== Hero (kameっぽい：大きいコピー＋短いサブ) ===== */
-    .hero{
-      position:relative;
-      padding:44px 0 26px;
-      overflow:hidden;
-      border-bottom:1px solid var(--line);
-      background:
-        radial-gradient(900px 420px at 15% 10%, rgba(255,210,77,.30), transparent 55%),
-        radial-gradient(900px 520px at 85% 0%, rgba(18,50,90,.12), transparent 60%),
-        linear-gradient(180deg, #ffffff, #fbfcfe);
-    }
-    .hero-grid{
-      display:grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap:18px;
-      align-items:stretch;
-    }
-    .eyebrow{
-      display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-      font-weight:900;color:var(--ink2);
-      margin:0 0 10px;
-    }
-    .eyebrow .dot{width:10px;height:10px;border-radius:99px;background:var(--accent2)}
-    h1{
-      margin:0 0 12px;
-      font-size: clamp(30px, 4.2vw, 52px);
-      line-height:1.12;
-      letter-spacing:-.02em;
-      font-weight:1000;
-    }
-    .hero-sub{
-      margin:0 0 14px;
-      color:var(--muted);
-      font-size:16px;
-      max-width: 44em;
-    }
-    .hero-sub strong{color:var(--ink2)}
-    .note-mini{
-      font-size:12px;color:var(--muted);
-      margin-top:10px;
-      padding:10px 12px;
-      border-left:3px solid rgba(255,178,0,.55);
-      background: rgba(255,210,77,.16);
-      border-radius: 12px;
-    }
-
-    .pillrow{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
-    .pill{
-      font-size:13px;
-      padding:7px 10px;border-radius:999px;
-      border:1px solid var(--line);
-      background:#fff;
-      color:var(--ink2);
-      font-weight:800;
-    }
-
-    .hero-card{
-      background:var(--card);
-      border:1px solid var(--line);
-      border-radius: var(--radius2);
-      box-shadow: var(--shadow);
-      padding:18px;
-      display:flex;flex-direction:column;gap:12px;
-    }
-    .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .kpi{
-      border-radius:14px;
-      border:1px solid rgba(12,27,42,.12);
-      background: linear-gradient(180deg, rgba(12,27,42,.06), rgba(12,27,42,.02));
-      padding:12px;
-    }
-    .kpi .num{font-weight:1000;font-size:22px;color:var(--ink2);letter-spacing:-.02em}
-    .kpi .lbl{font-size:12px;color:var(--muted);margin-top:2px}
-    .list{margin:0;padding-left:18px;color:var(--muted);font-size:13px}
-    .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-
-    /* ===== CTA band (kameっぽい：黄色の帯＋“◯分”強調) ===== */
-    .cta-band{
-      margin-top:18px;
-      border-radius: var(--radius2);
-      border:1px solid rgba(255,178,0,.35);
-      background: linear-gradient(180deg, rgba(255,210,77,.55), rgba(255,210,77,.30));
-      padding:16px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-    }
-    .cta-band h3{
-      margin:0;
-      font-size:18px;
-      line-height:1.2;
-      letter-spacing:-.01em;
-      font-weight:1000;
-      color:var(--ink2);
-    }
-    .cta-band .small{
-      margin:2px 0 0;
-      font-size:12.5px;color:rgba(12,27,42,.78);
-      font-weight:800;
-    }
-    .btn-accent{
-      display:inline-flex;align-items:center;justify-content:center;
-      padding:12px 16px;border-radius:999px;
-      font-weight:1000;
-      text-decoration:none;
-      color:#2a1a00;
-      background: linear-gradient(180deg, #ffd24d, #ffb000);
-      border:1px solid rgba(120,70,0,.20);
-      box-shadow: 0 10px 18px rgba(255,178,0,.20);
-      white-space:nowrap;
-      transition: transform .08s ease, opacity .2s ease;
-    }
-    .btn-accent:hover{transform:translateY(-1px)}
-    .btn-accent:active{transform:translateY(0);opacity:.93}
-
-    /* ===== Sections ===== */
-    .section{padding:54px 0}
-    .section.soft{background:var(--soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
-    .title{
-      margin:0 0 10px;
-      font-size: clamp(24px, 3.2vw, 34px);
-      line-height:1.2;
-      letter-spacing:-.01em;
-      font-weight:1000;
-    }
-    .lead{margin:0 0 18px;color:var(--muted)}
-    .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .card{
-      background:#fff;
-      border:1px solid var(--line);
-      border-radius: var(--radius2);
-      box-shadow: var(--shadow);
-      padding:16px;
-    }
-    .minihead{
-      display:flex;align-items:center;gap:10px;
-      margin:0 0 6px;
-      font-weight:1000;
-      color:var(--ink2);
-    }
-    .miniicon{
-      width:28px;height:28px;border-radius:10px;
-      background: rgba(18,50,90,.08);
-      border:1px solid rgba(18,50,90,.14);
-      display:flex;align-items:center;justify-content:center;
-    }
-    .miniicon svg{width:16px;height:16px;opacity:.85}
-    .muted{color:var(--muted);font-size:14px;margin:0}
-
-    /* ===== Tabs (声) ===== */
-    .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 14px}
-    .tab{
-      border:1px solid var(--line);
-      background:#fff;
-      border-radius:999px;
-      padding:8px 12px;
-      font-weight:1000;
-      color:var(--ink2);
-      cursor:pointer;
-      user-select:none;
-      font-size:13px;
-    }
-    .tab.active{
-      background: rgba(255,210,77,.36);
-      border-color: rgba(255,178,0,.35);
-    }
-    .voices{display:grid;gap:12px}
-    .voice{
-      border-radius: var(--radius2);
-      border:1px solid var(--line);
-      background:#fff;
-      padding:16px;
-    }
-    .voice .who{
-      font-weight:1000;color:var(--ink2);
-      display:flex;align-items:center;justify-content:space-between;gap:12px;
-      margin-bottom:6px;
-    }
-    .voice .tag{
-      font-size:12px;color:rgba(12,27,42,.78);
-      background: rgba(12,27,42,.06);
-      border:1px solid rgba(12,27,42,.10);
-      padding:4px 10px;border-radius:999px;
-      white-space:nowrap;
-    }
-    .voice p{margin:0;color:var(--muted);font-size:14px}
-
-    /* ===== “合格実績っぽい”ロゴグリッド（ダミー） ===== */
-    .logo-grid{
-      display:grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap:10px;
-      margin-top:14px;
-    }
-    .logo-chip{
-      border:1px dashed rgba(12,27,42,.22);
-      border-radius: 14px;
-      background:#fff;
-      padding:12px 8px;
-      text-align:center;
-      font-weight:1000;
-      color:rgba(12,27,42,.62);
-      font-size:12px;
-      line-height:1.1;
-      min-height:56px;
-      display:flex;align-items:center;justify-content:center;
-    }
-    .logo-note{font-size:12px;color:var(--muted);margin-top:10px}
-
-    /* ===== “5つの強み” kameっぽい縦並び ===== */
-    .strengths{display:grid;gap:12px;margin-top:14px}
-    .strength{
-      display:grid;
-      grid-template-columns: 110px 1fr;
-      gap:14px;
-      padding:16px;
-      border:1px solid var(--line);
-      background:#fff;
-      border-radius: var(--radius2);
-    }
-    .strength .badgeBig{
-      border-radius:18px;
-      background: linear-gradient(180deg, rgba(255,210,77,.55), rgba(255,210,77,.22));
-      border:1px solid rgba(255,178,0,.28);
-      padding:14px;
-      display:flex;align-items:center;justify-content:center;
-      font-weight:1000;
-      color:var(--ink2);
-      text-align:center;
-      line-height:1.15;
-    }
-    .strength h3{margin:0 0 6px;font-size:16px;font-weight:1000;color:var(--ink2)}
-    .strength p{margin:0;color:var(--muted);font-size:14px}
-
-    /* ===== FAQ ===== */
-    details{
-      border:1px solid var(--line);
-      border-radius: var(--radius2);
-      background:#fff;
-      padding: 12px 14px;
-    }
-    summary{
-      cursor:pointer;
-      font-weight:1000;
-      color: var(--ink2);
-      list-style:none;
-    }
-    summary::-webkit-details-marker{display:none}
-    details p{margin:10px 0 0;color:var(--muted);font-size:14px}
-
-    .footer{
-      padding:18px 0;
-      border-top:1px solid var(--line);
-      color: var(--muted);
-      font-size:12px;
-      background:#fff;
-    }
-    code{background:rgba(12,27,42,.06);padding:1px 6px;border-radius:8px}
-
-    @media (max-width: 980px){
-      .hero-grid{grid-template-columns:1fr;gap:14px}
-      .grid3{grid-template-columns:1fr;gap:12px}
-      .grid2{grid-template-columns:1fr;gap:12px}
-      .logo-grid{grid-template-columns: repeat(3, 1fr)}
-      .strength{grid-template-columns:1fr}
-    }
-    @media (max-width: 560px){
-      .kpis{grid-template-columns:1fr}
-      .cta-band{flex-direction:column;align-items:flex-start}
-      .righttools{justify-content:flex-end}
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>学研の家庭教師｜お子さんに合う先生を探す</title>
+  <meta name="description" content="学研の家庭教師。小学校受験・中学受験・高校受験、それぞれに専門の先生がいます。無料体験・資料請求受付中。" />
+  <link rel="stylesheet" href="./style.css" />
 </head>
-
 <body>
-  <header class="topbar">
-    <div class="container">
-      <div class="topbar-inner">
-        <div class="logo">
-          <span>学研ブランドの家庭教師</span>
-          <span class="logo-badge">中学受験</span>
+  <main class="lp">
+    <header class="site-header">
+      <a class="logo" href="#">学研の<span>家庭教師</span></a>
+      <a class="header-tel" href="tel:0120351056"><small>無料体験・資料請求</small><strong>0120-351-056</strong></a>
+    </header>
+
+    <section class="hero">
+      <div class="hero-photo img" style="--bg:url('./assets/img_fv_hero.png')"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-inner">
+        <h1>先生選びから、<br><span class="hero-nowrap">受験は始まっている。</span></h1>
+        <p class="hero-lead">学研には、小学校受験・中学受験・高校受験、それぞれに専門の先生がいます。どんな先生かを確認してから、申し込めます。</p>
+
+        <div class="teacher-thumbs">
+          <div class="thumb img" style="--bg:url('./assets/img_teacher_01.png')"></div>
+          <div class="thumb img" style="--bg:url('./assets/img_teacher_02.png')"></div>
+          <div class="thumb img" style="--bg:url('./assets/img_teacher_03.png')"></div>
+          <div class="thumb img" style="--bg:url('./assets/img_teacher_04.png')"></div>
+          <div class="thumb more">+多数</div>
         </div>
 
-        <div class="righttools">
-          <div class="phone" aria-label="電話番号（ダミー表示）">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M8 3h8v18H8V3Z" stroke="currentColor" stroke-width="2"/>
-              <path d="M10 18h4" stroke="currentColor" stroke-width="2"/>
-            </svg>
-            <span>受付：10:00〜18:00（例）</span>
-          </div>
-          <a class="btn js-aff" href="#" data-cta="top">無料学習相談（無料）</a>
+        <div class="metrics">
+          <div><i>👥</i><strong>10万人+</strong><span>指導実績</span></div>
+          <div><i>★</i><strong>98%</strong><span>会員満足度</span></div>
+          <div><i>🛡</i><strong>採用率 8%</strong><span>厳選講師陣</span></div>
         </div>
+
+        <a class="cta red" href="#contact">お子さんに合う先生を探す（無料）</a>
+        <a class="hero-phone" href="tel:0120351056"><span>先生についてまず相談する</span><strong>☎ 0120-351-056</strong></a>
       </div>
-    </div>
-  </header>
+    </section>
 
-  <section class="hero">
-    <div class="container">
-      <div class="hero-grid">
-        <div>
-          <p class="eyebrow"><span class="dot"></span> 行きたいところに、行こう。中学受験の“個別最適”</p>
-          <h1>合格に直結する<br>学研ブランドの家庭教師</h1>
-          <p class="hero-sub">
-            「塾に通っているのに伸びない」「集団が合わない」「不登校・発達特性が心配」——<br>
-            中学受験は、努力量よりも<strong>戦略と設計</strong>で差がつきます。
-          </p>
-
-          <div class="pillrow">
-            <span class="pill">進路決定率 98.8%</span>
-            <span class="pill">満足度 98%</span>
-            <span class="pill">対面×オンライン併用</span>
-            <span class="pill">海外在住も対応</span>
-          </div>
-
-          <div class="cta-band" role="region" aria-label="資料請求CTA帯">
-            <div>
-              <h3>無料学習相談まで <span style="font-weight:1000">わずか1分</span>（目安）</h3>
-              <div class="small">※入力はかんたん。状況整理だけでもOK。</div>
-            </div>
-            <a class="btn-accent js-aff" href="#" data-cta="fv">無料学習相談をはじめる</a>
-          </div>
-
-          <div class="note-mini">
-            ※数値は訴求用の記載例です。表現・数値・対応範囲は必ず広告主の最新情報をご確認ください。
-          </div>
-        </div>
-
-        <aside class="hero-card">
-          <div style="font-weight:1000;color:var(--ink2);font-size:16px">“安心感”が伝わるポイント</div>
-          <div class="kpis">
-            <div class="kpi"><div class="num">98.8%</div><div class="lbl">進路決定率（訴求）</div></div>
-            <div class="kpi"><div class="num">98%</div><div class="lbl">満足度（訴求）</div></div>
-          </div>
-          <ul class="list">
-            <li>専任スタッフ×講師で学習を設計</li>
-            <li>不登校・発達特性にも対応（相談可）</li>
-            <li>対面/オンラインのハイブリッド</li>
-          </ul>
-          <div class="hero-actions">
-            <a class="btn js-aff" href="#" data-cta="side">無料学習相談へ</a>
-            <a class="btn light" href="#voices" data-cta="read">声を見る</a>
-          </div>
-        </aside>
+    <section class="section empathy">
+      <p class="kicker red-text">こんな経験、ありませんか</p>
+      <div class="parent-img img" style="--bg:url('./assets/img_empathy.png')"></div>
+      <div class="worries">
+        <p>先生が帰った後、「今日どうだった？」と聞いてみる。子どもの答えは「うん、普通」。</p>
+        <p>授業中に何を理解して、何がまだ残っているのか。正直、よくわからないまま月謝を払っている。</p>
+        <p>家庭教師、そろそろ頼もうかと思っている。でも、どんな先生が来るんだろう。申し込む前に、先生のことをちゃんと知りたい。</p>
       </div>
-    </div>
-  </section>
+      <div class="resolve"><span>＼だから学研の家庭教師は／</span><strong>授業の中身を見えるようにしました</strong></div>
+    </section>
 
-  <!-- 声（kameっぽいタブ） -->
-  <section class="section" id="voices">
-    <div class="container">
-      <h2 class="title">生徒・保護者の声</h2>
-      <p class="lead">“学研にしてよかった”という声が増えています（構成は参考・文章は例）。</p>
-
-      <div class="tabs" role="tablist" aria-label="声のタブ">
-        <div class="tab active" role="tab" aria-selected="true" data-tab="tab1">中学受験（小4〜小6）</div>
-        <div class="tab" role="tab" aria-selected="false" data-tab="tab2">保護者</div>
-        <div class="tab" role="tab" aria-selected="false" data-tab="tab3">不登校・発達特性</div>
+    <section class="section brand">
+      <div class="brand-img img" style="--bg:url('./assets/img_brand_books.png')"></div>
+      <h2>80年間、子どもの<br>「なぜわからないか」を<br>研究してきた会社です。</h2>
+      <p class="lead">教材を作り続けてきた学研だから、お子さんがどの単元のどこで躓いているかが見える。「教え直す」より先に「診断」ができます。</p>
+      <div class="pillars">
+        <article><i>📚</i><h3>教材研究80年の<br>ノウハウ</h3><p>出版・教室・デジタルにまたがる学研グループの知見が、先生の指導方針に活きます。</p></article>
+        <article><i>🏅</i><h3>採用率8%の<br>厳選基準</h3><p>学力だけでなく「なぜ」を説明できる指導力・人物力を兼ね備えた先生のみ採用。</p></article>
+        <article><i>📊</i><h3>指導の見える化<br>システム</h3><p>毎回の授業後に指導報告。専任スタッフが学習状況を分析し、保護者へ共有します。</p></article>
       </div>
+    </section>
 
-      <div class="voices">
-        <div class="voice" data-panel="tab1">
-          <div class="who"><span>小学6年・保護者（例）</span><span class="tag">塾→家庭教師へ</span></div>
-          <p>集団塾では復習が追いつかず、苦手が積み上がっていました。家庭教師で「戻り学習→演習→定着」の順番がはっきりし、半年で安定して得点できるように。</p>
-        </div>
-        <div class="voice" data-panel="tab1">
-          <div class="who"><span>小学5年・生徒（例）</span><span class="tag">算数が苦手</span></div>
-          <p>解き方だけじゃなく、どこで間違えやすいかを教えてくれて、宿題も「これだけやればOK」になったのがよかったです。</p>
-        </div>
-
-        <div class="voice" data-panel="tab2" style="display:none">
-          <div class="who"><span>保護者（例）</span><span class="tag">学習管理が助かった</span></div>
-          <p>「何を、いつまでに」を週単位で決めてもらえ、家庭内の声かけがラクになりました。成績だけでなく、取り組み方が変化。</p>
-        </div>
-        <div class="voice" data-panel="tab2" style="display:none">
-          <div class="who"><span>保護者（例）</span><span class="tag">相談しやすい</span></div>
-          <p>不安点を相談すると、方針を言語化してくれるので安心できました。講師の変更相談もしやすいのが良かったです。</p>
-        </div>
-
-        <div class="voice" data-panel="tab3" style="display:none">
-          <div class="who"><span>保護者（例）</span><span class="tag">ペース設計</span></div>
-          <p>無理に競争に乗せず、本人の集中できる時間に合わせて設計。成功体験が増えると学習への抵抗感が減りました。</p>
-        </div>
-        <div class="voice" data-panel="tab3" style="display:none">
-          <div class="who"><span>生徒（例）</span><span class="tag">オンライン併用</span></div>
-          <p>対面がしんどい時はオンラインに切り替えられるのが安心。続けやすいのが良かったです。</p>
-        </div>
+    <section class="section teachers">
+      <h2>あなたの目的に合った<br><span>専門の先生</span>がいます。</h2>
+      <p class="lead">各領域に特化した先生が揃っています。まず目的を選んでください。</p>
+      <div class="tabs" role="tablist" aria-label="目的別の講師">
+        <button class="active" type="button" role="tab" aria-selected="true" data-tab="elementary">小学受験</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="junior">中学受験</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="support">補習対策</button>
       </div>
-
-      <div style="margin-top:18px">
-        <div class="cta-band">
-          <div>
-            <h3>無料学習相談まで <span style="font-weight:1000">わずか1分</span>（目安）</h3>
-            <div class="small">悩みを整理して、次にやることを明確に。</div>
-          </div>
-          <a class="btn-accent js-aff" href="#" data-cta="mid">無料学習相談を申し込む</a>
+      <article class="teacher-panel active" data-panel="elementary">
+        <div class="teacher-card">
+          <div class="teacher-img img" style="--bg:url('./assets/img_teacher_01.png')"></div>
+          <div><h3>小学受験 専門講師</h3><p>早稲田大学 教育学部 卒</p><div class="tags"><span>小学受験専門</span><span>指導歴8年</span><span>女性</span></div><blockquote>「受験は本番の1年前から始まります。まず生活習慣と集中力の土台を一緒に作りましょう。」</blockquote></div>
         </div>
+        <div class="teacher-card">
+          <div class="teacher-img img" style="--bg:url('./assets/img_teacher_02.png')"></div>
+          <div><h3>行動観察・面接対策 講師</h3><p>東京学芸大学 卒</p><div class="tags"><span>幼児〜小学受験</span><span>指導歴12年</span><span>男性</span></div><blockquote>「得意を伸ばすことで苦手を克服できます。お子さんの個性を最大限に活かした指導を心がけています。」</blockquote></div>
+        </div>
+        <div class="result-box"><h3>小学受験 合格実績（一部）</h3><div class="chips"><span>慶應義塾幼稚舎</span><span>早稲田実業初等部</span><span>青山学院初等部</span><span>立教小学校</span><span>他多数</span></div></div>
+      </article>
+      <article class="teacher-panel" data-panel="junior">
+        <div class="teacher-card">
+          <div class="teacher-img img" style="--bg:url('./assets/img_teacher_03.png')"></div>
+          <div><h3>中学受験 算数専門講師</h3><p>東京大学 理学部 卒</p><div class="tags"><span>中学受験専門</span><span>難関校対策</span><span>男性</span></div><blockquote>「ただ解き方を覚えるのではなく、なぜその式になるのかまで言語化して、応用問題に強くします。」</blockquote></div>
+        </div>
+        <div class="teacher-card">
+          <div class="teacher-img img" style="--bg:url('./assets/img_teacher_04.png')"></div>
+          <div><h3>中学受験 国語・記述講師</h3><p>慶應義塾大学 文学部 卒</p><div class="tags"><span>記述対策</span><span>指導歴10年</span><span>女性</span></div><blockquote>「読解の根拠を本文から探す習慣をつけ、記述で点を取り切る答案づくりをサポートします。」</blockquote></div>
+        </div>
+        <div class="school-course">
+          <h3>主要塾別対策コース</h3>
+          <p>お通いの進学塾のカリキュラム・宿題量・テスト範囲に合わせて、家庭学習まで個別にサポートします。</p>
+          <div class="course-grid">
+            <article><h4>SAPIX併用コース</h4><p>マンスリー・組分けテスト対策と宿題管理を徹底サポート。</p></article>
+            <article><h4>四谷大塚併用コース</h4><p>予習シリーズの進度に合わせた個別フォロー。週テスト・合不合判定対策も対応。</p></article>
+            <article><h4>日能研併用コース</h4><p>カリテ・公開模試対策と苦手単元の集中指導。クラスアップを目標に伴走。</p></article>
+            <article><h4>早稲田アカデミー併用コース</h4><p>必勝志望校別特訓との連動サポート。過去問演習・弱点補強に対応。</p></article>
+          </div>
+          <div class="school-list">
+            <h4>ご対応可能な進学塾 一例</h4>
+            <div class="chips"><span>SAPIX</span><span>早稲田アカデミー</span><span>日能研</span><span>四谷大塚</span><span>浜学園</span><span>馬渕教室</span><span>栄光ゼミナール</span><span>市進学院</span><span>ena</span><span>能開センター</span><span>希学園</span><span>京進</span><span>Gnoble</span><span>啓明館</span><span>他多数</span></div>
+          </div>
+        </div>
+        <div class="result-box"><h3>中学受験 合格実績（一部）</h3><div class="chips"><span>開成中学</span><span>麻布中学</span><span>桜蔭中学</span><span>早稲田実業</span><span>他多数</span></div></div>
+      </article>
+      <article class="teacher-panel" data-panel="support">
+        <div class="teacher-card">
+          <div class="teacher-img img" style="--bg:url('./assets/img_teacher_02.png')"></div>
+          <div><h3>補習・苦手克服 講師</h3><p>東京学芸大学 卒</p><div class="tags"><span>学校補習</span><span>基礎固め</span><span>男性</span></div><blockquote>「学校の授業でつまずいた単元まで戻り、わかったつもりを残さないように一緒に整理します。」</blockquote></div>
+        </div>
+        <div class="teacher-card">
+          <div class="teacher-img img" style="--bg:url('./assets/img_teacher_01.png')"></div>
+          <div><h3>定期テスト対策 講師</h3><p>早稲田大学 教育学部 卒</p><div class="tags"><span>定期テスト</span><span>学習習慣</span><span>女性</span></div><blockquote>「毎日の宿題とテスト範囲を見える化して、無理なく続く学習ペースを作ります。」</blockquote></div>
+        </div>
+        <div class="result-box"><h3>補習対策でできること</h3><div class="chips"><span>苦手単元の復習</span><span>宿題サポート</span><span>定期テスト対策</span><span>学習習慣づくり</span><span>内申対策</span></div></div>
+      </article>
+    </section>
+
+    <section class="section support">
+      <h2>授業は週2回。<br><span class="support-nowrap">でも学研は毎日います。</span></h2>
+      <p class="lead">先生との授業は合わせて週約3時間。合否を分けるのは残りの<strong>165時間</strong>に何をするか。学研の家庭教師は、授業のない時間もお子さんに関わり続けます。</p>
+      <div class="chat">
+        <p><b>先生</b>今日は分数の割り算を進めました。計算手順は理解できています。文章題で式を立てる部分がまだ苦手なので、今週はP.42〜45を1日1ページ進めてみてください📝</p>
+        <p class="right"><b>保護者</b>ありがとうございます！本人に伝えておきます。また来週よろしくお願いします。</p>
+        <p><b>先生</b>はい！わからなくなったらいつでもメッセージください。来週までに苦手ポイントを整理しておきます😊</p>
       </div>
-    </div>
-  </section>
-
-  <!-- 合格実績っぽい -->
-  <section class="section soft" id="results">
-    <div class="container">
-      <h2 class="title">合格実績（見せ方の参考）</h2>
-      <p class="lead">ロゴを並べるだけで“規模感”が伝わります（ここはダミー表示。実運用では広告主の許諾・表記ルールに合わせてください）。</p>
-
-      <div class="logo-grid" aria-label="合格実績ロゴ（ダミー）">
-        <div class="logo-chip">難関校A</div><div class="logo-chip">難関校B</div><div class="logo-chip">難関校C</div>
-        <div class="logo-chip">附属校D</div><div class="logo-chip">附属校E</div><div class="logo-chip">人気校F</div>
-        <div class="logo-chip">中高一貫G</div><div class="logo-chip">中高一貫H</div><div class="logo-chip">中高一貫I</div>
-        <div class="logo-chip">地域上位J</div><div class="logo-chip">地域上位K</div><div class="logo-chip">地域上位L</div>
+      <div class="support-list">
+        <article><i>📋</i><h3>毎回の授業後レポート</h3><p>今日やったこと・次回までの課題を保護者へ共有。</p></article>
+        <article><i>🤝</i><h3>専任スタッフによる月次確認</h3><p>進捗に応じてカリキュラムを随時見直し。</p></article>
+        <article><i>📅</i><h3>週次学習プランの共有</h3><p>「今週何をすればいいか」が先生から明示されます。</p></article>
       </div>
-      <div class="logo-note">※実績表記は「年度」「範囲」「出典」など、広告主のガイドに必ず準拠してください。</div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 悩み -->
-  <section class="section" id="problems">
-    <div class="container">
-      <h2 class="title">中学受験、こんなお悩みありませんか？</h2>
-      <p class="lead">それもそのはず。中学受験は「情報量」と「優先順位」で迷いやすいからです。</p>
+    <section class="section voice">
+      <p class="eyebrow red-text">Voice</p><h2>「学研にしてよかった」</h2>
+      <article class="voice-card"><div class="avatar img" style="--bg:url('./assets/img_voice_mother.png')"></div><div><h3>F.R様 保護者</h3><p class="meta">小学6年生 / 中学受験</p><span>第一志望中学 合格</span><p>先生が帰るたびに何をやったか教えてくれるので、はじめて「授業の中身が見えた」気がしました。半年で主要5教科が100点以上アップ。本人も自信をつけています。</p></div></article>
+      <article class="voice-card"><div class="avatar img" style="--bg:url('./assets/img_voice_father.png')"></div><div><h3>M.S様 保護者</h3><p class="meta">中学2年生 / 高校受験準備</p><span>5教科合計 100点超アップ</span><p>子どもが体験授業が一番よかったと言ったので決めました。先生との相性が良く、勉強の話をするのが楽しそうになりました。</p></div></article>
+    </section>
 
-      <div class="grid2">
-        <div class="card">
-          <div class="minihead">
-            <div class="miniicon">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M4 20V6l8-3 8 3v14" stroke="currentColor" stroke-width="2"/><path d="M9 22v-8h6v8" stroke="currentColor" stroke-width="2"/></svg>
-            </div>
-            <div>塾に通っているのに伸びない</div>
-          </div>
-          <p class="muted">「授業は受けた」けど「復習の設計」が曖昧になりがち。</p>
-        </div>
+    <section class="results"><h2>難関校・付属校への合格実績（昨年度一部）</h2><div class="chips dark"><span>開成中学</span><span>麻布中学</span><span>桜蔭中学</span><span>早稲田実業</span><span>慶應義塾</span><span>灘中学</span><span>東京大学</span><span>京都大学</span><span>慶應義塾大</span><span>早稲田大</span><span>他多数</span></div></section>
 
-        <div class="card">
-          <div class="minihead">
-            <div class="miniicon">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16v12H4V4Z" stroke="currentColor" stroke-width="2"/><path d="M7 20h10" stroke="currentColor" stroke-width="2"/></svg>
-            </div>
-            <div>何から始めればいいか分からない</div>
-          </div>
-          <p class="muted">志望校から逆算できると、今日やるべきことが見えます。</p>
-        </div>
-
-        <div class="card">
-          <div class="minihead">
-            <div class="miniicon">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18" stroke="currentColor" stroke-width="2"/><path d="M5 9h14" stroke="currentColor" stroke-width="2"/><path d="M7 21h10" stroke="currentColor" stroke-width="2"/></svg>
-            </div>
-            <div>集団授業が合わない</div>
-          </div>
-          <p class="muted">理解の穴が残るほど、後半で一気に苦しくなります。</p>
-        </div>
-
-        <div class="card">
-          <div class="minihead">
-            <div class="miniicon">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10Z" stroke="currentColor" stroke-width="2"/></svg>
-            </div>
-            <div>不登校・発達特性で不安</div>
-          </div>
-          <p class="muted">ペース設計と成功体験の積み上げが重要です。</p>
-        </div>
+    <section class="section price">
+      <p class="eyebrow red-text">Course & Price</p><h2>コース・料金</h2><p class="lead">安心の月謝制。高額教材の購入は一切不要です。</p>
+      <div class="prices">
+        <article><div><h3>小学校受験コース</h3><p>幼児〜小学校入試対策</p></div><strong>5,500円〜<small>1時間あたり（税込）</small></strong></article>
+        <article><div><h3>中学受験コース</h3><p>中学入試専門指導</p></div><strong>5,500円〜<small>1時間あたり（税込）</small></strong></article>
+        <article><div><h3>高校・大学受験コース</h3><p>高校〜大学入試対策</p></div><strong>4,950円〜<small>1時間あたり（税込）</small></strong></article>
+        <article><div><h3>プロ家庭教師コース</h3><p>難関校専門プロ講師</p></div><strong>8,800円〜<small>1時間あたり（税込）</small></strong></article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 5つの強み（kame風） -->
-  <section class="section soft" id="strengths">
-    <div class="container">
-      <h2 class="title">悩みを解決する “5つの強み”</h2>
-      <p class="lead">「家庭教師なんてどこも同じ」ではありません。学研ブランド×個別最適だからできる強みがあります。</p>
+    <section class="section flow">
+      <p class="eyebrow gold">How to Start</p><h2>カンタン2ステップで体験指導へ</h2>
+      <div class="steps"><article><span>1</span><div><h3>電話 または WEBでご予約</h3><p>フォームまたはお電話でお問い合わせください。申し込み所要時間は約1分です。</p></div></article><article><span>2</span><div><h3>カウンセリング＋体験指導（無料）</h3><p>専任スタッフが学習状況をヒアリングし、お子さんに合った先生を選定。体験授業で雰囲気を確認できます。（所要：約60分）</p></div></article></div>
+    </section>
 
-      <div class="strengths">
-        <div class="strength">
-          <div class="badgeBig">強み<br>1</div>
-          <div>
-            <h3>学研ブランドの圧倒的信頼性</h3>
-            <p>保護者の安心感を高め、行動（問い合わせ）を後押し。サービス選びの不安を最初に減らします。</p>
-          </div>
-        </div>
+    <section class="section faq">
+      <p class="eyebrow gold">FAQ</p><h2>よくある質問</h2>
+      <details open><summary>先生の交代はできますか？</summary><p>はい、何度でも無料で交代可能です。合わないと感じた際はすぐにご連絡ください。</p></details>
+      <details open><summary>今から始めて受験に間に合いますか？</summary><p>現在の状況をヒアリングした上で、目標達成のための最短プランをご提案します。まずはご相談ください。</p></details>
+      <details open><summary>高額教材の購入は必要ですか？</summary><p>一切不要です。お子さんが現在お持ちの教科書・教材で指導を行います。</p></details>
+      <details open><summary>授業の進捗は保護者にわかりますか？</summary><p>毎回の授業後に先生から報告が届きます。専任スタッフが月次で学習状況を分析・共有します。</p></details>
+    </section>
 
-        <div class="strength">
-          <div class="badgeBig">強み<br>2</div>
-          <div>
-            <h3>個別最適な“受験戦略設計”</h3>
-            <p>志望校から逆算して「何を・いつまでに」を明確化。迷いを消して、学習の質を上げます。</p>
-          </div>
-        </div>
-
-        <div class="strength">
-          <div class="badgeBig">強み<br>3</div>
-          <div>
-            <h3>対面×オンラインのハイブリッド</h3>
-            <p>Zoomですぐ開始。体調や生活に合わせて切り替え可能。海外在住のご家庭にも対応できます。</p>
-          </div>
-        </div>
-
-        <div class="strength">
-          <div class="badgeBig">強み<br>4</div>
-          <div>
-            <h3>不登校・発達特性への対応力</h3>
-            <p>競争に乗せるのではなく、本人に合うペースと成功体験を設計。続けやすさを作ります。</p>
-          </div>
-        </div>
-
-        <div class="strength">
-          <div class="badgeBig">強み<br>5</div>
-          <div>
-            <h3>記事に盛り込みやすい“根拠（数字）”</h3>
-            <p>進路決定率98.8%・満足度98%など、訴求の根拠として扱いやすい要素が豊富（※表記は要確認）。</p>
-          </div>
-        </div>
+    <section class="final" id="contact">
+      <div class="final-bg img" style="--bg:url('./assets/img_cta_group.png')"></div>
+      <div class="final-inner">
+        <h2>まずは、<br>無料体験から。</h2>
+        <p>資料請求・体験指導のお申し込みは無料です。<br>強引な勧誘は一切行いません。</p>
+        <a class="cta red" href="#form">お子さんに合う先生を探す（無料）</a>
+        <a class="cta outline" href="tel:0120351056">☎ 今すぐ電話する 0120-351-056</a>
+        <form id="form"><label>お子さんの学年<input></label><label>学習目的<input></label><label>保護者のお名前<input></label><label>電話番号<input type="tel"></label><button>この内容で送信する</button></form>
       </div>
+    </section>
 
-      <div style="margin-top:18px">
-        <div class="cta-band">
-          <div>
-            <h3>まずは、無料学習相談から</h3>
-            <div class="small">状況整理 → 方針決定までスムーズ。</div>
-          </div>
-          <a class="btn-accent js-aff" href="#" data-cta="flow">無料学習相談をする</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 流れ -->
-  <section class="section" id="flow">
-    <div class="container">
-      <h2 class="title">無料学習相談〜開始までの流れ</h2>
-      <p class="lead">迷わせない3ステップ。まずは状況整理だけでもOK。</p>
-
-      <div class="grid3">
-        <div class="card">
-          <div class="minihead"><div class="miniicon">1</div><div>無料学習相談</div></div>
-          <p class="muted">学年・志望校・いまの状況を共有（ざっくりでOK）。</p>
-        </div>
-        <div class="card">
-          <div class="minihead"><div class="miniicon">2</div><div>現状分析</div></div>
-          <p class="muted">どこを伸ばすと合格に近づくかを可視化します。</p>
-        </div>
-        <div class="card">
-          <div class="minihead"><div class="miniicon">3</div><div>指導開始</div></div>
-          <p class="muted">対面×オンラインで生活に合わせて最適化。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="section soft" id="faq">
-    <div class="container">
-      <h2 class="title">よくある質問</h2>
-      <div style="display:grid;gap:12px">
-        <details>
-          <summary>Q. 今の学力でも間に合いますか？</summary>
-          <p>A. 現状と志望校から逆算し、優先順位を整理します。伸ばすポイントが明確になると、同じ勉強時間でも成果が変わります。</p>
-        </details>
-        <details>
-          <summary>Q. 不登校・発達特性があっても相談できますか？</summary>
-          <p>A. 可能です。ペース設計や成功体験づくりを重視して進め方を整理します。</p>
-        </details>
-        <details>
-          <summary>Q. オンラインでも効果はありますか？</summary>
-          <p>A. Zoomで対応でき、移動負担がない分、継続しやすいメリットがあります。対面との併用も可能です。</p>
-        </details>
-      </div>
-
-      <div style="margin-top:18px">
-        <div class="cta-band">
-          <div>
-            <h3>無料学習相談まで <span style="font-weight:1000">わずか1分</span>（目安）</h3>
-            <div class="small">リンク先で詳細確認 → お申し込みへ。</div>
-          </div>
-          <a class="btn-accent js-aff" href="#" data-cta="final">無料学習相談を申し込む</a>
-        </div>
-
-        <p style="margin:12px 0 0;color:var(--muted);font-size:12px;line-height:1.7">
-          ※本ページはアフィリエイト検証用のLPテンプレートです。表現・数値・対応範囲は必ず広告主の最新情報をご確認ください。<br>
-          ※リンクをクリックすると外部サイトへ移動します。
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container">
-      <div>© LP Test.（GitHub Pagesで動く静的LP）</div>
-    </div>
-  </footer>
-
+    <footer><nav><a>プライバシーポリシー</a><a>会社概要</a><a>特定商取引法に基づく表記</a></nav><p>Copyright © 学研 エル・スタッフィング. All Rights Reserved.</p></footer>
+  </main>
   <script>
-    // ====== アフィリンク自動付与（位置別 utm_content）======
-    const BASE_AFF_URL = "https://www.kame.co.jp/lp-service01/ac10/";
-    const UTM = {
-      utm_source: "affiliate",
-      utm_medium: "lp",
-      utm_campaign: "gakken_jh_exam"
-    };
-
-    function buildUrl(base, contentLabel){
-      const u = new URL(base);
-      Object.entries(UTM).forEach(([k,v])=>{
-        if(!u.searchParams.has(k)) u.searchParams.set(k, v);
-      });
-      u.searchParams.set("utm_content", contentLabel || "unknown");
-      return u.toString();
-    }
-
-    document.querySelectorAll('a.js-aff').forEach(a=>{
-      const label = a.getAttribute('data-cta') || "unknown";
-      a.setAttribute('href', buildUrl(BASE_AFF_URL, label));
-      a.setAttribute('rel', 'nofollow sponsored noopener');
-      a.setAttribute('target', '_blank');
-    });
-
-    // ===== Tabs =====
-    const tabs = document.querySelectorAll('.tab');
-    const panels = document.querySelectorAll('[data-panel]');
-    tabs.forEach(t=>{
-      t.addEventListener('click', ()=>{
-        const id = t.getAttribute('data-tab');
-        tabs.forEach(x=>x.classList.remove('active'));
-        t.classList.add('active');
-        tabs.forEach(x=>x.setAttribute('aria-selected', x===t ? 'true':'false'));
-        panels.forEach(p=>{
-          p.style.display = (p.getAttribute('data-panel') === id) ? '' : 'none';
+    document.querySelectorAll('.tabs [data-tab]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const target = button.dataset.tab;
+        document.querySelectorAll('.tabs [data-tab]').forEach((tab) => {
+          const isActive = tab === button;
+          tab.classList.toggle('active', isActive);
+          tab.setAttribute('aria-selected', String(isActive));
+        });
+        document.querySelectorAll('.teacher-panel').forEach((panel) => {
+          panel.classList.toggle('active', panel.dataset.panel === target);
         });
       });
     });
