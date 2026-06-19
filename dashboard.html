@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>マーケティングダッシュボード</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --ink: #0c1b2a;
+      --ink2: #17324c;
+      --muted: #5b6b7a;
+      --line: #e6ebf1;
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --shadow: 0 4px 16px rgba(12,27,42,.08);
+      --accent: #ffd24d;
+      --accent2: #ffb000;
+      --navy: #0b1f3a;
+      --navy2: #12325a;
+      --green: #22c55e;
+      --red: #ef4444;
+      --radius: 16px;
+      --max: 1200px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+        "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: var(--max); margin: 0 auto; padding: 0 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; height: 56px;
+    }
+    .logo { font-weight: 900; font-size: 16px; color: var(--navy); display: flex; align-items: center; gap: 10px; }
+    .logo-badge {
+      font-size: 11px; padding: 3px 10px; border-radius: 999px;
+      background: rgba(11,31,58,.07); border: 1px solid rgba(11,31,58,.16);
+      color: var(--navy2);
+    }
+    .period-select {
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 6px 14px; font-size: 13px; font-weight: 700;
+      color: var(--ink2); background: #fff; cursor: pointer;
+    }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 28px 20px 48px; }
+    .page-title { font-size: 22px; font-weight: 900; margin: 0 0 6px; color: var(--navy); }
+    .page-sub { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
+
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+    }
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); margin: 0 0 8px; letter-spacing: .04em; text-transform: uppercase; }
+    .kpi-value { font-size: 30px; font-weight: 900; color: var(--navy); line-height: 1; margin: 0 0 10px; letter-spacing: -.02em; }
+    .kpi-delta {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 700; padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .kpi-delta.up { color: #166534; background: #dcfce7; }
+    .kpi-delta.down { color: #991b1b; background: #fee2e2; }
+    .kpi-delta.neutral { color: var(--muted); background: rgba(12,27,42,.06); }
+    .kpi-base { font-size: 12px; color: var(--muted); margin: 4px 0 0; }
+
+    /* Chart section */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .chart-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+    .chart-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .chart-title { font-size: 14px; font-weight: 900; color: var(--ink2); margin: 0; }
+    .chart-sub { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+    .chart-wrap { position: relative; height: 200px; }
+
+    /* Table section */
+    .table-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .table-title { font-size: 14px; font-weight: 900; color: var(--ink2); margin: 0 0 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    thead tr { border-bottom: 2px solid var(--line); }
+    th { text-align: left; padding: 8px 10px; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+    td { padding: 10px 10px; border-bottom: 1px solid var(--line); color: var(--ink2); }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: rgba(12,27,42,.02); }
+    .badge {
+      display: inline-flex; align-items: center;
+      padding: 3px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 700;
+    }
+    .badge.active { background: #dcfce7; color: #166534; }
+    .badge.paused { background: #fef9c3; color: #854d0e; }
+    .badge.draft  { background: #f1f5f9; color: var(--muted); }
+    .bar-wrap { display: flex; align-items: center; gap: 8px; }
+    .bar-bg { flex: 1; height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--navy2), var(--accent2)); }
+    .num-right { text-align: right; font-weight: 700; }
+
+    /* Bottom row */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .charts-grid { grid-template-columns: 1fr; }
+      .bottom-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="logo">
+      マーケティングダッシュボード
+      <span class="logo-badge">学研 中学受験LP</span>
+    </div>
+    <select class="period-select" id="periodSelect">
+      <option value="7">直近7日間</option>
+      <option value="30" selected>直近30日間</option>
+      <option value="90">直近90日間</option>
+    </select>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1 class="page-title">概要レポート</h1>
+  <p class="page-sub">最終更新: <span id="lastUpdated"></span> &nbsp;|&nbsp; 全データはダミーサンプルです</p>
+
+  <!-- KPI Cards -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">総クリック数</div>
+      <div class="kpi-value" id="kpi-clicks">12,480</div>
+      <span class="kpi-delta up">▲ 8.4%</span>
+      <div class="kpi-base">前期比</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">コンバージョン数</div>
+      <div class="kpi-value" id="kpi-cv">384</div>
+      <span class="kpi-delta up">▲ 12.1%</span>
+      <div class="kpi-base">前期比</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">CVR（転換率）</div>
+      <div class="kpi-value" id="kpi-cvr">3.08%</div>
+      <span class="kpi-delta up">▲ 0.3pt</span>
+      <div class="kpi-base">前期比</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">推定収益</div>
+      <div class="kpi-value" id="kpi-rev">¥576,000</div>
+      <span class="kpi-delta up">▲ 15.2%</span>
+      <div class="kpi-base">前期比</div>
+    </div>
+  </div>
+
+  <!-- Charts Row -->
+  <div class="charts-grid">
+    <div class="chart-card">
+      <div class="chart-head">
+        <div>
+          <p class="chart-title">クリック数 / CV数 推移</p>
+          <p class="chart-sub">日次トレンド</p>
+        </div>
+      </div>
+      <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-head">
+        <div>
+          <p class="chart-title">流入チャネル別シェア</p>
+          <p class="chart-sub">クリック数ベース</p>
+        </div>
+      </div>
+      <div class="chart-wrap"><canvas id="channelChart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Campaign Table -->
+  <div class="table-card">
+    <p class="table-title">キャンペーン別パフォーマンス</p>
+    <table>
+      <thead>
+        <tr>
+          <th>キャンペーン名</th>
+          <th>ステータス</th>
+          <th>クリック数</th>
+          <th>CV数</th>
+          <th>CVR</th>
+          <th>達成率</th>
+          <th class="num-right">収益（推定）</th>
+        </tr>
+      </thead>
+      <tbody id="campaignBody"></tbody>
+    </table>
+  </div>
+
+  <!-- Bottom Row -->
+  <div class="bottom-grid">
+    <div class="chart-card">
+      <div class="chart-head">
+        <div>
+          <p class="chart-title">CTA別クリック分布</p>
+          <p class="chart-sub">ページ内ボタン位置</p>
+        </div>
+      </div>
+      <div class="chart-wrap"><canvas id="ctaChart"></canvas></div>
+    </div>
+    <div class="table-card" style="margin-bottom:0">
+      <p class="table-title">直近アクティビティ</p>
+      <table>
+        <thead>
+          <tr><th>日時</th><th>イベント</th><th>値</th></tr>
+        </thead>
+        <tbody id="activityBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---- Helpers ----
+  const fmt = n => n.toLocaleString('ja-JP');
+  const pct = n => n.toFixed(2) + '%';
+
+  document.getElementById('lastUpdated').textContent =
+    new Date().toLocaleString('ja-JP', { dateStyle: 'medium', timeStyle: 'short' });
+
+  // ---- Trend Chart ----
+  function makeDays(n) {
+    const labels = [], clicks = [], cvs = [];
+    const base = Date.now() - (n - 1) * 86400000;
+    for (let i = 0; i < n; i++) {
+      const d = new Date(base + i * 86400000);
+      labels.push(`${d.getMonth()+1}/${d.getDate()}`);
+      const c = Math.round(350 + Math.random() * 200 + Math.sin(i / 3) * 80);
+      clicks.push(c);
+      cvs.push(Math.round(c * (0.028 + Math.random() * 0.008)));
+    }
+    return { labels, clicks, cvs };
+  }
+
+  const period = parseInt(document.getElementById('periodSelect').value, 10);
+  let trendData = makeDays(period);
+
+  const trendCtx = document.getElementById('trendChart').getContext('2d');
+  const trendChart = new Chart(trendCtx, {
+    type: 'line',
+    data: {
+      labels: trendData.labels,
+      datasets: [
+        {
+          label: 'クリック数',
+          data: trendData.clicks,
+          borderColor: '#12325a',
+          backgroundColor: 'rgba(18,50,90,.08)',
+          fill: true,
+          tension: 0.4,
+          pointRadius: 2,
+          yAxisID: 'y',
+        },
+        {
+          label: 'CV数',
+          data: trendData.cvs,
+          borderColor: '#ffb000',
+          backgroundColor: 'rgba(255,176,0,.12)',
+          fill: true,
+          tension: 0.4,
+          pointRadius: 2,
+          yAxisID: 'y1',
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { labels: { font: { size: 11 }, boxWidth: 12 } } },
+      scales: {
+        y: { position: 'left', grid: { color: '#e6ebf1' }, ticks: { font: { size: 11 } } },
+        y1: { position: 'right', grid: { drawOnChartArea: false }, ticks: { font: { size: 11 } } },
+        x: { grid: { color: '#e6ebf1' }, ticks: { font: { size: 10 }, maxTicksLimit: 10 } }
+      }
+    }
+  });
+
+  // ---- Channel Doughnut ----
+  const channelCtx = document.getElementById('channelChart').getContext('2d');
+  new Chart(channelCtx, {
+    type: 'doughnut',
+    data: {
+      labels: ['オーガニック検索', 'アフィリエイト', 'SNS広告', 'ディスプレイ', 'その他'],
+      datasets: [{
+        data: [38, 29, 18, 10, 5],
+        backgroundColor: ['#0b1f3a', '#ffb000', '#3b82f6', '#22c55e', '#d1d5db'],
+        borderWidth: 2, borderColor: '#fff',
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 11 }, boxWidth: 10, padding: 10 } }
+      },
+      cutout: '62%',
+    }
+  });
+
+  // ---- CTA Bar Chart ----
+  const ctaCtx = document.getElementById('ctaChart').getContext('2d');
+  new Chart(ctaCtx, {
+    type: 'bar',
+    data: {
+      labels: ['ヒーロー上部(fv)', 'ヒーロー側面(side)', '声セクション(mid)', '強みセクション(flow)', 'FAQ(final)', 'ヘッダー(top)'],
+      datasets: [{
+        label: 'クリック数',
+        data: [4210, 2890, 1940, 1560, 1120, 760],
+        backgroundColor: ['#12325a', '#17324c', '#1e4270', '#2a5a96', '#3b72b4', '#5990cc'],
+        borderRadius: 6,
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { color: '#e6ebf1' }, ticks: { font: { size: 10 } } },
+        y: { grid: { display: false }, ticks: { font: { size: 10 } } }
+      }
+    }
+  });
+
+  // ---- Campaign Table ----
+  const campaigns = [
+    { name: '学研_中学受験_検索_ブランド', status: 'active',  clicks: 4830, cv: 168, goal: 92 },
+    { name: '学研_中学受験_アフィリ_媒体A', status: 'active',  clicks: 3620, cv: 112, goal: 78 },
+    { name: '学研_中学受験_SNS_Instagram',  status: 'active',  clicks: 2240, cv:  61, goal: 55 },
+    { name: '学研_中学受験_ディスプレイ_GDN', status: 'paused', clicks: 1240, cv:  31, goal: 40 },
+    { name: '学研_中学受験_リターゲティング',  status: 'active',  clicks:  550, cv:  12, goal: 20 },
+    { name: '学研_中学受験_テスト用_新クリエイティブ', status: 'draft', clicks:   0, cv:   0, goal: 0 },
+  ];
+
+  const tbody = document.getElementById('campaignBody');
+  campaigns.forEach(c => {
+    const cvr = c.clicks ? ((c.cv / c.clicks) * 100).toFixed(2) + '%' : '—';
+    const rev = fmt(c.cv * 1500);
+    const pctVal = c.goal ? Math.min(100, Math.round((c.cv / c.goal) * 100)) : 0;
+    const statusLabel = { active: '配信中', paused: '停止中', draft: '下書き' }[c.status];
+    tbody.innerHTML += `
+      <tr>
+        <td style="font-weight:700">${c.name}</td>
+        <td><span class="badge ${c.status}">${statusLabel}</span></td>
+        <td>${fmt(c.clicks)}</td>
+        <td>${fmt(c.cv)}</td>
+        <td>${cvr}</td>
+        <td>
+          <div class="bar-wrap">
+            <div class="bar-bg"><div class="bar-fill" style="width:${pctVal}%"></div></div>
+            <span style="font-size:12px;font-weight:700;color:var(--ink2);white-space:nowrap">${pctVal}%</span>
+          </div>
+        </td>
+        <td class="num-right">¥${rev}</td>
+      </tr>`;
+  });
+
+  // ---- Activity Table ----
+  const activities = [
+    { time: '14:32', event: 'コンバージョン達成', val: '+1 CV' },
+    { time: '14:18', event: 'CTRが目標を超過', val: '3.2%' },
+    { time: '13:55', event: 'キャンペーンA クリック急増', val: '+24%' },
+    { time: '12:40', event: 'アフィリ媒体B 承認完了', val: '有効' },
+    { time: '11:20', event: 'CVR 週次最高値更新', val: '3.31%' },
+    { time: '09:05', event: '配信再開: GDNキャンペーン', val: '再開' },
+  ];
+  const aBody = document.getElementById('activityBody');
+  activities.forEach(a => {
+    aBody.innerHTML += `
+      <tr>
+        <td style="color:var(--muted);white-space:nowrap">${a.time}</td>
+        <td>${a.event}</td>
+        <td style="font-weight:700;white-space:nowrap">${a.val}</td>
+      </tr>`;
+  });
+
+  // ---- Period Change ----
+  document.getElementById('periodSelect').addEventListener('change', function() {
+    const n = parseInt(this.value, 10);
+    trendData = makeDays(n);
+    trendChart.data.labels = trendData.labels;
+    trendChart.data.datasets[0].data = trendData.clicks;
+    trendChart.data.datasets[1].data = trendData.cvs;
+    trendChart.update();
+
+    // Update KPI totals
+    const totalClicks = trendData.clicks.reduce((a,b) => a+b, 0);
+    const totalCv = trendData.cvs.reduce((a,b) => a+b, 0);
+    const cvr = ((totalCv / totalClicks) * 100).toFixed(2);
+    document.getElementById('kpi-clicks').textContent = fmt(totalClicks);
+    document.getElementById('kpi-cv').textContent = fmt(totalCv);
+    document.getElementById('kpi-cvr').textContent = cvr + '%';
+    document.getElementById('kpi-rev').textContent = '¥' + fmt(totalCv * 1500);
+  });
+</script>
+</body>
+</html>
